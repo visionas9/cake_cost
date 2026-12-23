@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CakeCost: idea demo</title>
+<style>
+  :root { --text:#1a1a1a; --muted:#6b6b6b; --border:#e5e5e5; --bg:#fafafa; --card:#fff; --accent:#185FA5; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, sans-serif; color:var(--text); background:var(--bg); }
+  main { max-width: 420px; margin: 0 auto; padding: 24px 16px 48px; }
+  .note { font-size: 13px; color: var(--muted); background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+  h2 { font-size: 15px; font-weight: 500; color: var(--muted); margin: 28px 0 8px; }
+  .row { display: grid; grid-template-columns: minmax(0,1fr) 70px 70px; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+  .sub { font-size: 12px; color: var(--muted); }
+  input[type=number] { width: 100%; height: 34px; font-size: 15px; padding: 0 8px; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+  .slider { display: flex; align-items: center; gap: 12px; margin-top: 12px; font-size: 15px; }
+  .slider input { flex: 1; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stat { background: #f0f0f0; border-radius: 8px; padding: 14px; }
+  .stat .label { font-size: 13px; color: var(--muted); }
+  .stat .value { font-size: 24px; font-weight: 500; margin-top: 4px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+  .url { font-size: 12px; color: var(--muted); }
+  .title { font-size: 17px; font-weight: 500; margin: 6px 0 2px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="note">Idea demo only: plain HTML, no database. In the real app the pantry and recipes are stored in Supabase, the app ships no recipes, and users enter their own.</div>
+
+  <h2>1 · Pantry: what you paid</h2>
+  <div id="pantry"></div>
+
+  <h2>2 · Recipe: chocolate cake (the user's own)</h2>
+  <div id="recipe"></div>
+  <div class="slider">
+    <label for="serv">Slices</label>
+    <input type="range" id="serv" min="4" max="24" step="1" value="12">
+    <strong id="servOut">12</strong>
+  </div>
+
+  <h2>Result</h2>
+  <div class="stats" aria-live="polite">
+    <div class="stat"><div class="label">Whole cake</div><div class="value" id="total"></div></div>
+    <div class="stat"><div class="label">Per slice</div><div class="value" id="per"></div></div>
+  </div>
+
+  <h2>3 · Public share page</h2>
+  <div class="card">
+    <div class="url">cakecost.app/r/chocolate-cake</div>
+    <div class="title">Chocolate cake</div>
+    <div class="sub" style="font-size:14px"><span id="cardPer"></span> per slice · <span id="cardServ"></span> slices · 5 ingredients</div>
+    <div style="font-size:14px; margin-top:8px; color:var(--muted)">Sell at 3× cost: <strong id="sell" style="color:var(--text)"></strong> per slice</div>
+  </div>
+</main>
+
+<script>
+  const items = [
+    { name: 'Flour',  size: 1000, unit: 'g',   price: 4.5,  use: 250 },
+    { name: 'Sugar',  size: 1000, unit: 'g',   price: 5.2,  use: 200 },
+    { name: 'Butter', size: 200,  unit: 'g',   price: 7.99, use: 200 },
+    { name: 'Eggs',   size: 10,   unit: 'pcs', price: 9.9,  use: 4 },
+    { name: 'Cocoa',  size: 100,  unit: 'g',   price: 6.5,  use: 50 },
+  ];
+  const zl = v => v.toFixed(2).replace('.', ',') + ' zł';
+  const $ = id => document.getElementById(id);
+
+  items.forEach((it, i) => {
+    const p = document.createElement('div');
+    p.className = 'row';
+    p.innerHTML = `<div>${it.name}<div class="sub">pack: ${it.size} ${it.unit}</div></div>
+      <div class="sub" style="text-align:right">price zł</div>
+      <input id="price${i}" type="number" step="0.1" min="0" value="${it.price}" aria-label="${it.name} pack price">`;
+    $('pantry').appendChild(p);
+
+    const r = document.createElement('div');
+    r.className = 'row';
+    r.innerHTML = `<div>${it.name}<div class="sub" id="line${i}"></div></div>
+      <input id="use${i}" type="number" step="1" min="0" value="${it.use}" aria-label="${it.name} amount">
+      <div class="sub">${it.unit}</div>`;
+    $('recipe').appendChild(r);
+  });
+
+  function calc() {
+    let total = 0;
+    items.forEach((it, i) => {
+      const price = parseFloat($('price' + i).value) || 0;
+      const use = parseFloat($('use' + i).value) || 0;
+      const cost = use / it.size * price;
+      total += cost;
+      $('line' + i).textContent = 'costs ' + zl(cost);
+    });
+    const slices = +$('serv').value;
+    const per = total / slices;
+    $('servOut').textContent = slices;
+    $('total').textContent = zl(total);
+    $('per').textContent = zl(per);
+    $('cardPer').textContent = zl(per);
+    $('cardServ').textContent = slices;
+    $('sell').textContent = zl(per * 3);
+  }
+
+  document.querySelectorAll('input').forEach(el => el.addEventListener('input', calc));
+  calc();
+</script>
+</body>
+</html>
