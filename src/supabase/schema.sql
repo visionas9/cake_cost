@@ -7,3 +7,13 @@ create table ingredients (
   package_price numeric(6, 2) not null check (package_price >= 0),
   unique (user_id, name)
 ); 
+
+create table recipes (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users (id) on delete cascade,
+  slug text not null check (slug != ''),
+  title text not null check (title != ''),
+  servings integer not null check (servings > 0),
+  is_public boolean not null default false,
+  unique (slug)
+);
