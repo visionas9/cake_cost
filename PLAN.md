@@ -88,9 +88,9 @@ https://app.notion.com/p/3b13d9b4e3cd80d4a555f75231f75707
 - [x] `cd cakecost` → `git log` (create-next-app already made the first commit)
 - [x] Copy `PLAN.md`, `CLAUDE.md`, `DECISIONS.md`, `LEARNING_LOG.md` into the root, and `demo.html` + `ARCHITECTURE.md` into `docs/` → commit `docs: add plan, coach rules, logs, demo and architecture`
 - [x] Create the GitHub repo and push: `gh repo create cakecost --public --source=. --push` (or github.com → New repo → `git remote add origin …` → `git push -u origin main`). Notes: *GITHUB WORKFLOW*, *git commands*
-- [ ] Create the Supabase project → put the URL and anon/publishable key in `.env.local` (never committed)
-- [ ] `npm i @supabase/supabase-js @supabase/ssr zod`
-- [ ] Import the repo on Vercel, add the env vars → every push to `main` deploys
+- [x] Create the Supabase project → put the URL and anon/publishable key in `.env.local` (never committed)
+- [x] `npm i @supabase/supabase-js @supabase/ssr zod`
+- [x] Import the repo on Vercel, add the env vars → every push to `main` deploys
 - [ ] From now on: **one branch per step** (`git switch -c feat/schema`) → open a PR → ask Claude Code to review it → you merge
 
 | Step | Note sections |

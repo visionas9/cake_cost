@@ -54,7 +54,7 @@ Update this list when the same kind of mistake shows up twice.
 <!-- Newest entry at the top. -->
 
 ## 2026-12-23 · Week 1 · Day 1 setup
-**Built:** Created the app with create-next-app (Next.js 16.5, TypeScript, Tailwind, ESLint, `src/` folder; React Compiler and Cache Components off). Pushed it to GitHub.
+**Built:** Created the app with create-next-app (Next.js 16.5, TypeScript, Tailwind, ESLint, `src/` folder; React Compiler and Cache Components off). Pushed it to GitHub. Created the Supabase project (automatic RLS on, automatic API grants off) and installed `supabase-js`, `ssr` and `zod`. Deployed to Vercel.
 **Went wrong / confused me:**
 **How I fixed it:**
 **Learned (one sentence I could say in an interview):**
