@@ -17,3 +17,10 @@ create table recipes (
   is_public boolean not null default false,
   unique (slug)
 );
+
+create table recipe_ingredients (
+  recipe_id uuid not null references recipes (id) on delete cascade,
+  ingredient_id uuid not null references ingredients (id),
+  amount numeric(10, 2) not null check (amount > 0),
+  primary key (recipe_id, ingredient_id)
+);
