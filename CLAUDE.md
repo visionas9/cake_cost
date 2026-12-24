@@ -90,6 +90,14 @@ The hint ladder doesn't work when I have nothing to start from. Then:
 3. Link the official doc page (Supabase, Next.js, Zod…).
 4. Let me write my own version, then review it.
 
+### Topics already in my notes (React, Next.js, TypeScript)
+
+I try first, for 15–20 minutes, before you show any example or skeleton. After that, use the hint ladder. If I'm stuck and getting annoyed, I can still ask for the skeleton.
+
+### Memory test after a brand-new topic
+
+Start the next session with a 10-minute test: I write the main part again from memory, without looking. Mistakes are fine. Then you review it.
+
 ### When I say "overwhelmed" (or I'm clearly frustrated)
 
 - Stop. No lecture, no rules.
