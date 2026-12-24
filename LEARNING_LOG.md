@@ -53,6 +53,15 @@ Update this list when the same kind of mistake shows up twice.
 
 <!-- Newest entry at the top. -->
 
+## 2026-12-24 · Week 1 · Tables + RLS
+**Built:** The `recipe_ingredients` table, RLS policies for all three tables, and my first PR, merged.
+**Went wrong / confused me:** I thought `recipe_ingredients` was covered by the policies on `recipes`, but policies aren't inherited. I also wasn't sure when to use `using` or `with check`, or what the difference is between the token and `auth.uid()`.
+**How I fixed it:** I wrote the policies one action at a time. `using` checks rows that already exist, and `with check` checks rows being added or changed. The token is the proof, and `auth.uid()` is the id read from it.
+**Learned (one sentence I could say in an interview):** A table without its own `user_id` can still be protected: the policy uses `exists` to check that the parent recipe belongs to the logged-in user. Also interesting: two foreign keys together can be the primary key.
+**Note section I used:** nextjs-2 › *5 · Supabase RLS*, 5-backend › *Databases in five minutes*
+**AI help:** hints, worked examples, a skeleton for the table, and review
+**Next session starts with:** Login / signup and `proxy.ts`
+
 ## 2026-12-23 · Week 1 · Day 1 setup
 **Built:** Created the app with create-next-app (Next.js 16.5, TypeScript, Tailwind, ESLint, `src/` folder; React Compiler and Cache Components off). Pushed it to GitHub. Created the Supabase project (automatic RLS on, automatic API grants off) and installed `supabase-js`, `ssr` and `zod`. Deployed to Vercel.
 **Went wrong / confused me:**
