@@ -7,7 +7,7 @@ Every important choice I made while building CakeCost: what I picked, why, what 
 ## Still to decide
 
 - [ ] Folder structure: `src/` or not, where `lib/` and components live
-- [ ] Database: tables and columns (units, duplicates and deleting are decided below)
+- [x] Database: tables and columns (decided below)
 - [ ] Where the cost math lives: SQL, TypeScript, or both
 - [ ] Server or client for each component
 - [ ] Rendering strategy for each route (landing, dashboard, `/r/[slug]`)
@@ -66,4 +66,12 @@ Every important choice I made while building CakeCost: what I picked, why, what 
 **Other option(s) I considered:** remove it from every recipe (my first choice), or hide it from the pantry.
 **Trade-off / risk:** they have to remove it from each recipe first.
 **AI review (after):** Good: a cake's cost can't drop without the baker noticing. Differently: name the recipes in the warning, so they know where to go. Risk: the database refuses with an error code, so the delete action has to catch it and turn it into that warning.
+**Changed my mind? (later):**
+
+## 2026-12-24: Columns of `recipe_ingredients`
+**Decision:** one row per recipe + ingredient pair, and the pair is the primary key. `amount` can have decimals. No `name` or `user_id` here.
+**Why:** I wanted to keep it simple. The baker needs the cost of the cake, so one total per ingredient is enough. Decimals because some amounts are small, like 2.5 g of yeast.
+**Other option(s) I considered:** a separate `id`, so sugar can be in the sponge and the frosting as two rows. Whole-number amounts.
+**Trade-off / risk:** a baker who uses sugar twice has to add it up themselves.
+**AI review (after):** Good: the database itself blocks duplicates, so a cost can't be counted twice. Differently: when a baker adds sugar again, the editor should say it's already in the recipe instead of showing an error. Risk: if an ingredient's unit changes (g to pcs) after a recipe uses it, the saved amounts mean something else.
 **Changed my mind? (later):**
