@@ -1,3 +1,4 @@
+/*--Tabels--*/
 create table ingredients (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users (id) on delete cascade,
@@ -24,3 +25,29 @@ create table recipe_ingredients (
   amount numeric(10, 2) not null check (amount > 0),
   primary key (recipe_id, ingredient_id)
 );
+
+/*--access rules--*/
+
+/*--read only--*/
+alter table ingredients enable row level security;
+grant select on table ingredients to authenticated;
+create policy "user reads its own ingredients" on ingredients
+for select to authenticated
+using ((select auth.uid()) = user_id);
+
+alter table recipes enable row level security;
+grant select on table recipes to authenticated;
+create policy "user reads their own recipes" on recipes
+for select to authenticated
+using ((select auth.uid()) = user_id);
+
+/*--add--*/
+grant insert on table ingredients to authenticated;
+create policy "add own ingredients" on ingredients
+for insert to authenticated
+with check ((select auth.uid()) = user_id);
+
+grant insert on table recipes to authenticated;
+create policy "add own recipes" on recipes
+for insert to authenticated
+with check ((select auth.uid()) = user_id);
