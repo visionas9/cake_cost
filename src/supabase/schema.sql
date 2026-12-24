@@ -51,3 +51,26 @@ grant insert on table recipes to authenticated;
 create policy "add own recipes" on recipes
 for insert to authenticated
 with check ((select auth.uid()) = user_id);
+
+
+/*--UPDATE--*/
+grant update on table ingredients to authenticated;
+create policy "update own ingredients" on ingredients
+for update to authenticated
+using ((select auth.uid()) = user_id);
+
+grant update on table recipes to authenticated;
+create policy "update own recipes" on recipes
+for update to authenticated
+using ((select auth.uid()) = user_id);
+
+/*--DELETE--*/
+grant delete on table ingredients to authenticated;
+create policy "delete own ingredients" on ingredients
+for delete to authenticated
+using ((select auth.uid()) = user_id);
+
+grant delete on table recipes to authenticated;
+create policy "delete own recipes" on recipes
+for delete to authenticated
+using ((select auth.uid()) = user_id);
