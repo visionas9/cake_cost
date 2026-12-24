@@ -74,3 +74,28 @@ grant delete on table recipes to authenticated;
 create policy "delete own recipes" on recipes
 for delete to authenticated
 using ((select auth.uid()) = user_id);
+
+alter table recipe_ingredients enable row level security;
+grant select, insert, update, delete on table recipe_ingredients to authenticated;
+
+create policy "can touch only own recipe ingredients" on recipe_ingredients
+for all to authenticated
+using (
+  exists (
+    select 1 from recipes
+    where recipes.id = recipe_ingredients.recipe_id
+    and recipes.user_id = (select auth.uid())
+  )
+)
+with check (
+  exists (
+    select 1 from ingredients
+    where ingredients.id = recipe_ingredients.ingredient_id
+    and ingredients.user_id = (select auth.uid())
+  )
+  and exists (
+    select 1 from recipes
+    where recipes.id = recipe_ingredients.recipe_id
+    and recipes.user_id = (select auth.uid())
+  )
+);
