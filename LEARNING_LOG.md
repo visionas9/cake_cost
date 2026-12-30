@@ -53,6 +53,15 @@ Update this list when the same kind of mistake shows up twice.
 
 <!-- Newest entry at the top. -->
 
+## 2026-12-30 · Week 2 · Login, part 1: Supabase clients
+**Built:** `server.ts` and `client.ts` in `src/lib/supabase/`, and moved `schema.sql` there too.
+**Went wrong / confused me:** I thought the cookies came from the database, and that `setAll` saves what `getAll` read. I also mixed up `forEach` with `some`/`every`.
+**How I fixed it:** `getAll` is browser → Supabase: the cookies I already have. `setAll` is Supabase → browser: new cookies when the session changes. `forEach` returns nothing.
+**Learned (one sentence I could say in an interview):**
+**Note section I used:** none, I used the Supabase SSR guide
+**AI help:** explanation, worked example, review
+**Next session starts with:** write `createClient()` for the server from memory (10 min), then the signup form
+
 ## 2026-12-24 · Week 1 · Tables + RLS
 **Built:** The `recipe_ingredients` table, RLS policies for all three tables, and my first PR, merged.
 **Went wrong / confused me:** I thought `recipe_ingredients` was covered by the policies on `recipes`, but policies aren't inherited. I also wasn't sure when to use `using` or `with check`, or what the difference is between the token and `auth.uid()`.
