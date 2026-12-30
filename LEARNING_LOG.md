@@ -57,7 +57,7 @@ Update this list when the same kind of mistake shows up twice.
 **Built:** `server.ts` and `client.ts` in `src/lib/supabase/`, and moved `schema.sql` there too.
 **Went wrong / confused me:** I thought the cookies came from the database, and that `setAll` saves what `getAll` read. I also mixed up `forEach` with `some`/`every`.
 **How I fixed it:** `getAll` is browser → Supabase: the cookies I already have. `setAll` is Supabase → browser: new cookies when the session changes. `forEach` returns nothing.
-**Learned (one sentence I could say in an interview):**
+**Learned (one sentence I could say in an interview):** The session lives in the browser's cookies, so on the server I give Supabase `getAll` to read them and `setAll` to save new ones.
 **Note section I used:** none, I used the Supabase SSR guide
 **AI help:** explanation, worked example, review
 **Next session starts with:** write `createClient()` for the server from memory (10 min), then the signup form
